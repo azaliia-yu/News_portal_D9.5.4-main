@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Тестирование производительности</title>
+    <style>
+        .container { margin: 20px; }
+        .form-group { margin: 10px 0; }
+        .results { margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 5px; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+        .loading { color: blue; font-weight: bold; }
+        .form-control { 
+            padding: 8px; 
+            margin: 5px 0; 
+            border: 1px solid #ddd; 
+            border-radius: 4px; 
+            width: 200px; 
+        }
+        .btn { 
+            background: #007bff; 
+            color: white; 
+            padding: 10px 20px; 
+            border: none; 
+            border-radius: 4px; 
+            cursor: pointer; 
+        }
+        .btn:hover { background: #0056b3; }
+        pre { 
+            background: #2d2d2d; 
+            color: #f8f8f2; 
+            padding: 15px; 
+            border-radius: 5px; 
+            overflow-x: auto; 
+            white-space: pre-wrap; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Тестирование производительности многопоточности</h1>
+        <p>Сравнение производительности при создании записей с многопоточностью и без</p>
+        
+        <form id="performanceForm">
+            <div class="form-group">
+                <label>Количество записей для создания:</label><br>
+                <input type="number" name="record_count" value="300" min="10" max="1000" class="form-control">
+            </div>
+            <button type="submit" class="btn">Запустить тестирование</button>
+        </form>
+        
+        <div id="results" class="results" style="display: none;">
+            <h3>Результаты:</h3>
+            <div id="status"></div>
+            <pre id="output"></pre>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('performanceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const resultsDiv = document.getElementById('results');
+            const statusDiv = document.getElementById('status');
+            const outputDiv = document.getElementById('output');
+            
+            resultsDiv.style.display = 'block';
+            statusDiv.innerHTML = '<div class="loading">Запуск тестирования...</div>';
+            outputDiv.textContent = '';
+            
+            fetch('/performance-test/', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken')
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    statusDiv.innerHTML = '<div class="loading">Тестирование запущено, ожидаем результаты...</div>';
+                    checkResults(data.task_id);
+                } else {
+                    statusDiv.innerHTML = `<div class="error">Ошибка: ${data.message}</div>`;
+                }
+            })
+            .catch(error => {
+                statusDiv.innerHTML = `<div class="error">Ошибка: ${error}</div>`;
+            });
+        });
+        
+        function checkResults(taskId) {
+            fetch(`/performance-test/results/${taskId}/`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'SUCCESS') {
+                        statusDiv.innerHTML = '<div class="success">Тестирование завершено!</div>';
+                        if (data.result && data.result.output) {
+                            outputDiv.textContent = data.result.output;
+                        } else {
+                            outputDiv.textContent = JSON.stringify(data.result, null, 2);
+                        }
+                    } else if (data.status === 'PENDING' || data.status === 'STARTED') {
+                        statusDiv.innerHTML = '<div class="loading">Тестирование выполняется... (это может занять несколько минут)</div>';
+                        setTimeout(() => checkResults(taskId), 2000);
+                    } else if (data.status === 'FAILURE') {
+                        statusDiv.innerHTML = `<div class="error">Ошибка выполнения задачи</div>`;
+                        outputDiv.textContent = data.error || 'Неизвестная ошибка';
+                    } else {
+                        statusDiv.innerHTML = `<div class="loading">Статус: ${data.status}</div>`;
+                        setTimeout(() => checkResults(taskId), 2000);
+                    }
+                })
+                .catch(error => {
+                    statusDiv.innerHTML = `<div class="error">Ошибка запроса: ${error}</div>`;
+                });
+        }
+        
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    </script>
+</body>
+</html>

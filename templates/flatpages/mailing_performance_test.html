@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Тестирование производительности рассылки</title>
+    <style>
+        .container { margin: 20px; }
+        .form-group { margin: 10px 0; }
+        .results { margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 5px; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+        .loading { color: blue; font-weight: bold; }
+        .form-control { 
+            padding: 8px; 
+            margin: 5px 0; 
+            border: 1px solid #ddd; 
+            border-radius: 4px; 
+            width: 200px; 
+        }
+        .btn { 
+            background: #007bff; 
+            color: white; 
+            padding: 10px 20px; 
+            border: none; 
+            border-radius: 4px; 
+            cursor: pointer; 
+        }
+        .btn:hover { background: #0056b3; }
+        pre { 
+            background: #2d2d2d; 
+            color: #f8f8f2; 
+            padding: 15px; 
+            border-radius: 5px; 
+            overflow-x: auto; 
+            white-space: pre-wrap; 
+        }
+        .info-box {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Тестирование производительности рассылки уведомлений</h1>
+        
+        <div class="info-box">
+            <h3>Что тестируется:</h3>
+            <p>Сравнение скорости отправки уведомлений подписчикам:</p>
+            <ul>
+                <li><strong>Последовательная рассылка</strong> - отправка писем по одному</li>
+                <li><strong>Многопоточная рассылка</strong> - одновременная отправка писем в 10 потоках</li>
+            </ul>
+            <p>Тест создает временных подписчиков и измеряет время рассылки.</p>
+        </div>
+        
+        <form id="mailingPerformanceForm">
+            <div class="form-group">
+                <label>Количество подписчиков для тестирования:</label><br>
+                <input type="number" name="subscriber_count" value="300" min="10" max="1000" class="form-control">
+            </div>
+            <button type="submit" class="btn">Запустить тестирование рассылки</button>
+        </form>
+        
+        <div style="margin-top: 20px;">
+            <a href="{% url 'performance_test' %}" class="btn" style="background: #6c757d;">Тест создания записей</a>
+            <a href="{% url 'main_page' %}" class="btn" style="background: #28a745;">На главную</a>
+        </div>
+        
+        <div id="results" class="results" style="display: none;">
+            <h3>Результаты тестирования рассылки:</h3>
+            <div id="status"></div>
+            <pre id="output"></pre>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('mailingPerformanceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const resultsDiv = document.getElementById('results');
+            const statusDiv = document.getElementById('status');
+            const outputDiv = document.getElementById('output');
+            
+            resultsDiv.style.display = 'block';
+            statusDiv.innerHTML = '<div class="loading">Запуск тестирования рассылки...</div>';
+            outputDiv.textContent = '';
+            
+            fetch('{% url "mailing_performance_test" %}', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken')
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    statusDiv.innerHTML = '<div class="loading">Тестирование рассылки запущено, ожидаем результаты...</div>';
+                    checkMailingResults(data.task_id);
+                } else {
+                    statusDiv.innerHTML = `<div class="error">Ошибка: ${data.message}</div>`;
+                }
+            })
+            .catch(error => {
+                statusDiv.innerHTML = `<div class="error">Ошибка: ${error}</div>`;
+            });
+        });
+        
+        function checkMailingResults(taskId) {
+            fetch(`/news/performance-test/results/${taskId}/`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'SUCCESS') {
+                        statusDiv.innerHTML = '<div class="success">Тестирование рассылки завершено!</div>';
+                        if (data.result && data.result.output) {
+                            outputDiv.textContent = data.result.output;
+                        } else {
+                            outputDiv.textContent = JSON.stringify(data.result, null, 2);
+                        }
+                    } else if (data.status === 'PENDING' || data.status === 'STARTED') {
+                        statusDiv.innerHTML = '<div class="loading">Тестирование рассылки выполняется... (это может занять несколько минут)</div>';
+                        setTimeout(() => checkMailingResults(taskId), 2000);
+                    } else if (data.status === 'FAILURE') {
+                        statusDiv.innerHTML = `<div class="error">Ошибка выполнения задачи рассылки</div>`;
+                        outputDiv.textContent = data.error || 'Неизвестная ошибка';
+                    } else {
+                        statusDiv.innerHTML = `<div class="loading">Статус: ${data.status}</div>`;
+                        setTimeout(() => checkMailingResults(taskId), 2000);
+                    }
+                })
+                .catch(error => {
+                    statusDiv.innerHTML = `<div class="error">Ошибка запроса: ${error}</div>`;
+                });
+        }
+        
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+2025-11-20 21:47:18,855 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_0
+2025-11-20 21:47:18,855 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:18,856 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_1
+2025-11-20 21:47:18,856 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_2
+2025-11-20 21:47:18,856 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:18,856 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:18,856 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_3
+2025-11-20 21:47:18,857 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:18,857 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_4
+2025-11-20 21:47:18,857 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:18,893 - INFO - MULTITHREADING - models - Author test_author_0 rating updated in 0.037s (parallel) - New rating: 50
+2025-11-20 21:47:18,947 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_5
+2025-11-20 21:47:18,948 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:18,953 - INFO - MULTITHREADING - models - Author test_author_3 rating updated in 0.098s (parallel) - New rating: 50
+2025-11-20 21:47:18,954 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_6
+2025-11-20 21:47:18,954 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:18,980 - INFO - MULTITHREADING - models - Author test_author_4 rating updated in 0.123s (parallel) - New rating: 50
+2025-11-20 21:47:18,980 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_7
+2025-11-20 21:47:18,981 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:18,992 - INFO - MULTITHREADING - models - Author test_author_7 rating updated in 0.013s (parallel) - New rating: 50
+2025-11-20 21:47:18,994 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_8
+2025-11-20 21:47:18,994 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,008 - INFO - MULTITHREADING - models - Author test_author_8 rating updated in 0.015s (parallel) - New rating: 50
+2025-11-20 21:47:19,008 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_9
+2025-11-20 21:47:19,008 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,018 - INFO - MULTITHREADING - models - Author test_author_9 rating updated in 0.009s (parallel) - New rating: 50
+2025-11-20 21:47:19,018 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_10
+2025-11-20 21:47:19,019 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,043 - INFO - MULTITHREADING - models - Author test_author_1 rating updated in 0.186s (parallel) - New rating: 50
+2025-11-20 21:47:19,043 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_11
+2025-11-20 21:47:19,043 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,065 - INFO - MULTITHREADING - models - Author test_author_5 rating updated in 0.118s (parallel) - New rating: 50
+2025-11-20 21:47:19,065 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_12
+2025-11-20 21:47:19,066 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,082 - INFO - MULTITHREADING - models - Author test_author_12 rating updated in 0.017s (parallel) - New rating: 50
+2025-11-20 21:47:19,082 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_13
+2025-11-20 21:47:19,082 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,097 - INFO - MULTITHREADING - models - Author test_author_13 rating updated in 0.014s (parallel) - New rating: 50
+2025-11-20 21:47:19,097 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_14
+2025-11-20 21:47:19,097 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,110 - INFO - MULTITHREADING - models - Author test_author_14 rating updated in 0.013s (parallel) - New rating: 50
+2025-11-20 21:47:19,110 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_15
+2025-11-20 21:47:19,110 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,144 - INFO - MULTITHREADING - models - Author test_author_6 rating updated in 0.190s (parallel) - New rating: 50
+2025-11-20 21:47:19,144 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_16
+2025-11-20 21:47:19,144 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,159 - INFO - MULTITHREADING - models - Author test_author_16 rating updated in 0.014s (parallel) - New rating: 50
+2025-11-20 21:47:19,159 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_17
+2025-11-20 21:47:19,159 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,183 - INFO - MULTITHREADING - models - Author test_author_15 rating updated in 0.073s (parallel) - New rating: 50
+2025-11-20 21:47:19,183 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_18
+2025-11-20 21:47:19,183 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,213 - INFO - MULTITHREADING - models - Author test_author_18 rating updated in 0.030s (parallel) - New rating: 50
+2025-11-20 21:47:19,213 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_19
+2025-11-20 21:47:19,213 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,225 - INFO - MULTITHREADING - models - Author test_author_19 rating updated in 0.011s (parallel) - New rating: 50
+2025-11-20 21:47:19,225 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_20
+2025-11-20 21:47:19,225 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,235 - INFO - MULTITHREADING - models - Author test_author_20 rating updated in 0.009s (parallel) - New rating: 50
+2025-11-20 21:47:19,235 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_21
+2025-11-20 21:47:19,235 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,241 - INFO - MULTITHREADING - models - Author test_author_11 rating updated in 0.198s (parallel) - New rating: 50
+2025-11-20 21:47:19,241 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_22
+2025-11-20 21:47:19,241 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,250 - INFO - MULTITHREADING - models - Author test_author_22 rating updated in 0.009s (parallel) - New rating: 50
+2025-11-20 21:47:19,251 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_23
+2025-11-20 21:47:19,251 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,256 - INFO - MULTITHREADING - models - Author test_author_10 rating updated in 0.238s (parallel) - New rating: 50
+2025-11-20 21:47:19,256 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_24
+2025-11-20 21:47:19,257 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,269 - INFO - MULTITHREADING - models - Author test_author_24 rating updated in 0.013s (parallel) - New rating: 50
+2025-11-20 21:47:19,269 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_25
+2025-11-20 21:47:19,269 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,281 - INFO - MULTITHREADING - models - Author test_author_25 rating updated in 0.013s (parallel) - New rating: 50
+2025-11-20 21:47:19,281 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_26
+2025-11-20 21:47:19,281 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,302 - INFO - MULTITHREADING - models - Author test_author_2 rating updated in 0.446s (parallel) - New rating: 50
+2025-11-20 21:47:19,302 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_27
+2025-11-20 21:47:19,302 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,334 - INFO - MULTITHREADING - models - Author test_author_27 rating updated in 0.032s (parallel) - New rating: 50
+2025-11-20 21:47:19,335 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_28
+2025-11-20 21:47:19,336 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,365 - INFO - MULTITHREADING - models - Author test_author_17 rating updated in 0.206s (parallel) - New rating: 50
+2025-11-20 21:47:19,365 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_29
+2025-11-20 21:47:19,365 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,431 - INFO - MULTITHREADING - models - Author test_author_21 rating updated in 0.194s (parallel) - New rating: 50
+2025-11-20 21:47:19,432 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_30
+2025-11-20 21:47:19,432 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,480 - INFO - MULTITHREADING - models - Author test_author_26 rating updated in 0.199s (parallel) - New rating: 50
+2025-11-20 21:47:19,480 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_31
+2025-11-20 21:47:19,482 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,506 - INFO - MULTITHREADING - models - Author test_author_28 rating updated in 0.170s (parallel) - New rating: 50
+2025-11-20 21:47:19,506 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_32
+2025-11-20 21:47:19,506 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,519 - INFO - MULTITHREADING - models - Author test_author_32 rating updated in 0.012s (parallel) - New rating: 50
+2025-11-20 21:47:19,519 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_33
+2025-11-20 21:47:19,519 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,534 - INFO - MULTITHREADING - models - Author test_author_33 rating updated in 0.014s (parallel) - New rating: 50
+2025-11-20 21:47:19,534 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_34
+2025-11-20 21:47:19,534 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,546 - INFO - MULTITHREADING - models - Author test_author_34 rating updated in 0.012s (parallel) - New rating: 50
+2025-11-20 21:47:19,546 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_35
+2025-11-20 21:47:19,546 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,571 - INFO - MULTITHREADING - models - Author test_author_29 rating updated in 0.204s (parallel) - New rating: 50
+2025-11-20 21:47:19,571 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_36
+2025-11-20 21:47:19,572 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,638 - INFO - MULTITHREADING - models - Author test_author_23 rating updated in 0.388s (parallel) - New rating: 50
+2025-11-20 21:47:19,639 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_37
+2025-11-20 21:47:19,639 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,796 - INFO - MULTITHREADING - models - Author test_author_30 rating updated in 0.364s (parallel) - New rating: 50
+2025-11-20 21:47:19,796 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_38
+2025-11-20 21:47:19,796 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:19,981 - INFO - MULTITHREADING - models - Author test_author_36 rating updated in 0.410s (parallel) - New rating: 50
+2025-11-20 21:47:19,981 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_39
+2025-11-20 21:47:19,981 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:20,164 - INFO - MULTITHREADING - models - Author test_author_39 rating updated in 0.179s (parallel) - New rating: 50
+2025-11-20 21:47:20,167 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_40
+2025-11-20 21:47:20,167 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:20,190 - INFO - MULTITHREADING - models - Author test_author_35 rating updated in 0.643s (parallel) - New rating: 50
+2025-11-20 21:47:20,191 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_41
+2025-11-20 21:47:20,194 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:20,257 - INFO - MULTITHREADING - models - Author test_author_37 rating updated in 0.617s (parallel) - New rating: 50
+2025-11-20 21:47:20,257 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_42
+2025-11-20 21:47:20,257 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:20,273 - INFO - MULTITHREADING - models - Author test_author_40 rating updated in 0.106s (parallel) - New rating: 50
+2025-11-20 21:47:20,274 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_43
+2025-11-20 21:47:20,274 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:20,287 - INFO - MULTITHREADING - models - Author test_author_43 rating updated in 0.013s (parallel) - New rating: 50
+2025-11-20 21:47:20,287 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_44
+2025-11-20 21:47:20,288 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:20,302 - INFO - MULTITHREADING - models - Author test_author_44 rating updated in 0.015s (parallel) - New rating: 50
+2025-11-20 21:47:20,302 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_45
+2025-11-20 21:47:20,303 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:20,313 - INFO - MULTITHREADING - models - Author test_author_45 rating updated in 0.012s (parallel) - New rating: 50
+2025-11-20 21:47:20,313 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_46
+2025-11-20 21:47:20,313 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:20,324 - INFO - MULTITHREADING - models - Author test_author_46 rating updated in 0.011s (parallel) - New rating: 50
+2025-11-20 21:47:20,325 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_47
+2025-11-20 21:47:20,325 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:20,335 - INFO - MULTITHREADING - models - Author test_author_41 rating updated in 0.144s (parallel) - New rating: 50
+2025-11-20 21:47:20,335 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_48
+2025-11-20 21:47:20,335 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:20,345 - INFO - MULTITHREADING - models - Author test_author_48 rating updated in 0.010s (parallel) - New rating: 50
+2025-11-20 21:47:20,345 - INFO - MULTITHREADING - models - Запуск многопоточного обновления рейтинга для автора test_author_49
+2025-11-20 21:47:20,346 - INFO - MULTITHREADING - models - Создание ThreadPoolExecutor с 3 потоками
+2025-11-20 21:47:20,356 - INFO - MULTITHREADING - models - Author test_author_49 rating updated in 0.011s (parallel) - New rating: 50
+2025-11-20 21:47:20,365 - INFO - MULTITHREADING - models - Author test_author_47 rating updated in 0.039s (parallel) - New rating: 50
+2025-11-20 21:47:20,382 - INFO - MULTITHREADING - models - Author test_author_42 rating updated in 0.125s (parallel) - New rating: 50
+2025-11-20 21:47:20,409 - INFO - MULTITHREADING - models - Author test_author_31 rating updated in 0.929s (parallel) - New rating: 50
+2025-11-20 21:47:20,453 - INFO - MULTITHREADING - models - Author test_author_38 rating updated in 0.656s (parallel) - New rating: 50

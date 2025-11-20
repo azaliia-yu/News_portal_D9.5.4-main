@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Результаты тестирования производительности</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .results { margin: 20px 0; }
+        .result-card { 
+            border: 1px solid #ddd; 
+            padding: 15px; 
+            margin: 10px 0; 
+            border-radius: 5px; 
+            background: #f9f9f9; 
+        }
+        .sequential { border-left: 5px solid #dc3545; }
+        .threaded-5 { border-left: 5px solid #ffc107; }
+        .threaded-10 { border-left: 5px solid #28a745; }
+        .improvement-positive { color: #28a745; font-weight: bold; }
+        .improvement-negative { color: #dc3545; font-weight: bold; }
+        .table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .table th, .table td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        .table th { background-color: #f8f9fa; }
+        .summary { background: #e9ecef; padding: 20px; border-radius: 5px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Результаты тестирования производительности</h1>
+        
+        <div class="summary">
+            <h2>Сводка</h2>
+            <p>Тестирование выполнено для <strong>{{ results.record_count }}</strong> записей</p>
+        </div>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Метод</th>
+                    <th>Время (сек)</th>
+                    <th>Успешных записей</th>
+                    <th>Скорость (записей/сек)</th>
+                    <th>Улучшение</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Последовательный</strong></td>
+                    <td>{{ results.sequential.time|floatformat:2 }}</td>
+                    <td>{{ results.sequential.success }}/{{ results.record_count }}</td>
+                    <td>{{ results.sequential.speed|floatformat:2 }}</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td><strong>Многопоточный (5 потоков)</strong></td>
+                    <td>{{ results.threaded_5.time|floatformat:2 }}</td>
+                    <td>{{ results.threaded_5.success }}/{{ results.record_count }}</td>
+                    <td>{{ results.threaded_5.speed|floatformat:2 }}</td>
+                    <td class="{% if results.threaded_5.improvement > 0 %}improvement-positive{% else %}improvement-negative{% endif %}">
+                        {{ results.threaded_5.improvement|floatformat:1 }}%
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Многопоточный (10 потоков)</strong></td>
+                    <td>{{ results.threaded_10.time|floatformat:2 }}</td>
+                    <td>{{ results.threaded_10.success }}/{{ results.record_count }}</td>
+                    <td>{{ results.threaded_10.speed|floatformat:2 }}</td>
+                    <td class="{% if results.threaded_10.improvement > 0 %}improvement-positive{% else %}improvement-negative{% endif %}">
+                        {{ results.threaded_10.improvement|floatformat:1 }}%
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="results">
+            <div class="result-card sequential">
+                <h3>Последовательное создание</h3>
+                <p>Время выполнения: <strong>{{ results.sequential.time|floatformat:2 }} секунд</strong></p>
+                <p>Скорость: <strong>{{ results.sequential.speed|floatformat:2 }} записей/секунду</strong></p>
+            </div>
+
+            <div class="result-card threaded-5">
+                <h3>Многопоточное создание (5 потоков)</h3>
+                <p>Время выполнения: <strong>{{ results.threaded_5.time|floatformat:2 }} секунд</strong></p>
+                <p>Скорость: <strong>{{ results.threaded_5.speed|floatformat:2 }} записей/секунду</strong></p>
+                <p>Улучшение: <strong class="{% if results.threaded_5.improvement > 0 %}improvement-positive{% else %}improvement-negative{% endif %}">
+                    {{ results.threaded_5.improvement|floatformat:1 }}%
+                </strong></p>
+            </div>
+
+            <div class="result-card threaded-10">
+                <h3>Многопоточное создание (10 потоков)</h3>
+                <p>Время выполнения: <strong>{{ results.threaded_10.time|floatformat:2 }} секунд</strong></p>
+                <p>Скорость: <strong>{{ results.threaded_10.speed|floatformat:2 }} записей/секунду</strong></p>
+                <p>Улучшение: <strong class="{% if results.threaded_10.improvement > 0 %}improvement-positive{% else %}improvement-negative{% endif %}">
+                    {{ results.threaded_10.improvement|floatformat:1 }}%
+                </strong></p>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <a href="{% url 'performance_test' %}" style="padding: 10px 20px; background: #007bff; color: white; text-decoration: none; border-radius: 5px;">
+                Назад к тестированию
+            </a>
+            <a href="{% url 'main_page' %}" style="padding: 10px 20px; background: #6c757d; color: white; text-decoration: none; border-radius: 5px; margin-left: 10px;">
+                На главную
+            </a>
+        </div>
+    </div>
+</body>
+</html>
